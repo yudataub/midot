@@ -22,7 +22,7 @@ main{max-width:1200px;margin:0 auto;padding:18px 16px 40px}
 .chip small{color:var(--mut)}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .chip.on small{color:#fff}
-h2.sec{margin:26px 0 10px;font-size:24px;display:flex;align-items:center;gap:8px}
+h2.sec{scroll-margin-top:calc(var(--barh,0px) + 12px);margin:26px 0 10px;font-size:24px;display:flex;align-items:center;gap:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.08);display:flex;flex-direction:column}
 .pic{aspect-ratio:3/2;background:#eee center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative}
@@ -68,6 +68,7 @@ h2.sec{margin:26px 0 10px;font-size:24px;display:flex;align-items:center;gap:8px
  :root:not([data-theme="light"]) #q,:root:not([data-theme="light"]) .chip{background:#2a2724;border-color:#4a443d;color:var(--ink)}
  :root:not([data-theme="light"]) .btns a{background:#3a3631;color:var(--ink)}
  :root:not([data-theme="light"]) .sig{background:#1f3532;border-color:#2f5550}}
+@media (max-height:760px){.bar{position:static}}
 </style>
 <meta property="og:title" content="מידות טובות – שיעורים, חידונים וספרים לילדים">
 <meta property="og:description" content="30 נושאים במידות טובות לילדים: 392 שיעורים, לכל שיעור חידון בשלוש רמות ושלושה ספרים מדפדפים. משיעורי הרב יהודה טאוב.">
@@ -105,6 +106,8 @@ var NAME={},ICO={};D.series.forEach(function(s){NAME[s[0]]=s[1];ICO[s[0]]=s[2]})
 function plain(t){return (t||"").replace(/[\u0591-\u05C7]/g,"").replace(/[״׳"']/g,"").replace(/וו/g,"ו").replace(/יי/g,"י")}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 D.items.forEach(function(it){it.k=plain(it.t+" "+it.st+" "+NAME[it.s]).replace(/[וי]/g,"")});
+function setBarH(){var b=document.querySelector(".bar");if(b)document.documentElement.style.setProperty("--barh",(getComputedStyle(b).position==="sticky"?b.offsetHeight:0)+"px")}
+setBarH();addEventListener("resize",setBarH);
 var cur="",q=document.getElementById("q"),list=document.getElementById("list");
 var API_URL="https://script.google.com/macros/s/AKfycbxnmfZcen-MXI1Af0a61_m2awo_WIz19wcbWnl_pgywOYpj2f7kgT9T08icGmRV8Oa7/exec",DONE=null,SHOW="";   // ההתקדמות של התלמיד – אותו שרת ואותו רישום (hq-me) כמו בחידוני ההלכה, 14.11.2026
 try{cur=localStorage.getItem("midot-s")||""}catch(e){}
@@ -124,7 +127,7 @@ function draw(){
   h+='<h2 class="sec" id="'+s[0]+'">'+s[2]+" "+esc(s[1])+'</h2><div class="grid">'+its.map(card).join("")+"</div>"});
  list.innerHTML=n?h:'<p class="empty">לֹא נִמְצְאוּ שִׁעוּרִים</p>';
  [].forEach.call(document.querySelectorAll(".chip"),function(c){c.classList.toggle("on",c.getAttribute("data-s")===cur)})}
-[].forEach.call(document.querySelectorAll(".chip"),function(c){c.onclick=function(){cur=c.getAttribute("data-s");try{localStorage.setItem("midot-s",cur)}catch(e){}draw()}});
+[].forEach.call(document.querySelectorAll(".chip"),function(c){c.onclick=function(){cur=c.getAttribute("data-s");try{localStorage.setItem("midot-s",cur)}catch(e){}draw();var h=cur&&document.getElementById(cur);if(h){setBarH();h.scrollIntoView({block:"start"})}}});
 q.oninput=draw;
 function localDone(id){try{var o=JSON.parse(localStorage.getItem("hq-lv-"+id)||"null"),m=JSON.parse(localStorage.getItem("hq-me")||"null");return !!(o&&o.r&&(!m||o.who===[m.name,m.cls,m.school].join("|")))}catch(e){return false}}
 function drawWorlds(){
